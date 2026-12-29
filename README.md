@@ -1,6 +1,6 @@
 # Cakrawala Asa
 
-Landing page katalog. Data produk dari Supabase, foto dari repo GitHub `squidees/alfa-polish-foto`, hosting di Cloudflare.
+Landing page katalog. Data produk dari Supabase, foto dari Supabase Storage (bucket `produk`, disalin dari toko Tokopedia), hosting di Cloudflare.
 
 `preview.html` bisa langsung diklik dua kali buat lihat tampilannya tanpa install apa pun.
 
@@ -35,7 +35,7 @@ Jangan pernah menaruh secret key atau service_role key di folder ini.
 - Tombol jadi "Beli di ..." kalau link produknya ada. Kalau kosong, tombol membuka halaman toko.
 - `kegunaan`, `manfaat`, `cara_pakai`, dan `perhatian` tampil di rincian produk. Untuk `manfaat` dan `cara_pakai`, tulis satu poin per baris.
 - `aktif` = false menyembunyikan produk.
-- `foto` diisi nama file di repo foto (`P001.jpg`) atau link gambar `https://` lengkap.
+- `foto` diisi link gambar `https://` lengkap. Ganti foto: upload ke bucket `produk` di Supabase Storage, lalu tempel link publiknya di sini. Nama file seperti `P001.jpg` juga masih bisa, diambil dari repo `squidees/alfa-polish-foto`.
 - Foto diganti dengan nama file yang sama? Di laptop jalankan `npm run foto:ulang`.
 - Supabase gratis dijeda setelah seminggu tidak aktif. Web tetap hidup, tapi aktifkan lagi project-nya sebelum deploy ulang.
 
