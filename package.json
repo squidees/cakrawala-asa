@@ -1,0 +1,21 @@
+{
+  "name": "cakrawala-asa",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "siapkan": "node scripts/siapkan.mjs",
+    "foto:ulang": "node scripts/siapkan.mjs --ulang",
+    "dev": "npm run siapkan && astro dev",
+    "build": "npm run siapkan && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "astro": "^7.5.4",
+    "sharp": "^0.35.6"
+  }
+}
