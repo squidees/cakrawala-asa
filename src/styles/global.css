@@ -21,7 +21,7 @@ section, main { scroll-margin-top: 0; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(4 24 20 / .78), rgb(4 24 20 / .5) 42%, transparent 62%); }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding: 1.25rem var(--tepi); }
-.merek { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-stretch: 112%; font-size: 1.15rem; }
+.merek { text-decoration: none; display: flex; align-items: center; gap: .6rem; font-weight: 700; font-stretch: 112%; font-size: 1.15rem; }
 .merek img { width: 32px; height: 32px; }
 .bar nav { display: flex; gap: 1.6rem; }
 .bar nav a { text-decoration: none; font-weight: 600; padding: .6rem 0; }
@@ -77,7 +77,18 @@ ol li::before { content: counter(n); position: absolute; left: 0; top: .55rem; w
 
 .katalog { background: var(--lantai) url(/batu-putih.webp) center top / 1800px auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--tepi) 4rem; }
 .katalog-atas { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; justify-content: space-between; }
-.katalog h2 { color: var(--marmer); }
+/* Tawaran beli offline di halaman depan. */
+.offline { background: var(--bubuk); padding: clamp(3.5rem, 8vw, 7rem) var(--tepi); display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem 5rem; align-items: center; }
+.offline h2 { max-width: 14ch; }
+.offline p { margin: 1.2rem 0 1.8rem; max-width: 46ch; font-size: 1.15rem; }
+.offline li { font-size: 1.15rem; font-weight: 600; padding-block: .8rem; }
+.offline li::before { top: .75rem; }
+.tombol.gelap { background: var(--marmer); color: #fff; }
+.tombol.gelap:hover { background: var(--tinta); border-color: var(--tinta); }
+
+.kepala { background: #0a2c25; color: #fff; }
+.kepala :focus-visible { outline-color: var(--bubuk); }
+.katalog h1 { font-size: clamp(2.2rem, 5vw, 4rem); color: var(--marmer); }
 .cari { flex: 0 1 22rem; min-width: min(100%, 15rem); }
 .cari label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
 .cari input { width: 100%; min-height: 48px; padding: .5rem .9rem; border: 2px solid var(--marmer); border-radius: 0; background: var(--putih); }
@@ -142,7 +153,7 @@ footer { padding-bottom: calc(clamp(3rem, 7vw, 6rem) + 4rem); }
   .hero-isi p { font-size: 1.08rem; }
   .panel { grid-template-columns: 1fr; }
   .panel a, .panel a:nth-child(n) { grid-column: auto; min-height: 270px; }
-  .manfaat, .manfaat dl { grid-template-columns: 1fr; }
+  .offline, .manfaat, .manfaat dl { grid-template-columns: 1fr; }
   .manfaat dl { gap: 1.6rem; }
   .cara article { min-height: 0; padding: 220px 0 0; background: linear-gradient(180deg, transparent 150px, var(--marmer) 330px), var(--latar) top center / 100% 330px no-repeat, var(--marmer); background-size: auto, 100% auto, auto; }
   .ubin { --t: 132px; }

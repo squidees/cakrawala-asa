@@ -9,7 +9,7 @@ export default {
   // Bubble WhatsApp untuk pesanan offline dan grosir. Nomor diawali 62, tanpa 0 dan tanpa +.
   whatsapp: {
     nomor: '6285777051031',
-    pesan: 'Halo Cakrawala Asa, saya mau tanya pesanan offline / grosir.\nProduk: \nJumlah: ',
+    pesan: 'Halo Cakrawala Asa, saya mau beli offline / grosir. Harganya bisa ditawar?\nProduk: \nJumlah: ',
   },
   // Kunci publishable memang boleh publik: cuma bisa membaca produk yang aktif.
   // Jangan pernah menaruh secret key atau service_role di sini.

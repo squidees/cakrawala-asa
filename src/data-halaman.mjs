@@ -32,3 +32,9 @@ export const caraPakai = [
     perhatian: 'Kerjakan di ruang berventilasi dan jauh dari api. Lantai bisa licin setelah dilapisi.',
   },
 ];
+
+export const offline = {
+  judul: 'Beli offline, harga bisa ditawar',
+  teks: 'Mau ambil banyak atau beli langsung tanpa lewat marketplace? Chat dulu, harganya kita bicarakan.',
+  langkah: ['Pilih barangnya di katalog.', 'Kirim nama barang dan jumlahnya lewat WhatsApp.', 'Tawar harganya sampai sama-sama cocok.'],
+};

@@ -1,0 +1,149 @@
+---
+import Halaman from '../layouts/Halaman.astro';
+import Bar from '../layouts/Bar.astro';
+import produk from '../data/katalog.json';
+import config from '../../toko.config.mjs';
+
+const urutan = ['Bubuk poles', 'Wax & coating', 'Pad & amplas', 'Resin & katalis', 'Pisau & gerinda', 'Pembersih', 'Alat & lainnya'];
+const ada = [...new Set(produk.map((p) => p.kategori))];
+const kategori = [...urutan.filter((k) => ada.includes(k)), ...ada.filter((k) => !urutan.includes(k))];
+const { toko } = config;
+const panduan = produk.map((p) => ({ kegunaan: p.kegunaan, manfaat: p.manfaat, cara_pakai: p.cara_pakai, perhatian: p.perhatian }));
+---
+<Halaman judul="Katalog Cakrawala Asa" deskripsi={`${produk.length} bahan dan alat poles marmer, granit, dan resin, lengkap dengan kegunaan dan cara pakainya.`}>
+    <header class="kepala"><Bar /></header>
+
+    <main class="katalog" id="katalog">
+      <div class="katalog-atas">
+        <h1>Katalog</h1>
+        <div class="cari"><label for="cari">Cari produk</label><input id="cari" type="search" placeholder="Contoh: resin bening" autocomplete="off" /></div>
+      </div>
+      <div class="saring" role="group" aria-label="Kategori">
+        <button type="button" data-k="" aria-pressed="true">Semua</button>
+        {kategori.map((k) => <button type="button" data-k={k} aria-pressed="false">{k}</button>)}
+      </div>
+      <p class="jumlah" id="jumlah" role="status">{produk.length} produk</p>
+      <ul class="ubin" id="ubin">
+        {produk.map((p, i) => (
+          <li style={`--r:${(p.gambar.lebar / p.gambar.tinggi).toFixed(3)}`} data-k={p.kategori} data-cari={`${p.nama} ${p.kategori} ${p.kegunaan ?? ''}`.toLowerCase()}>
+            <button type="button" aria-haspopup="dialog" data-i={i} data-nama={p.nama} data-tokopedia={p.link_tokopedia} data-shopee={p.link_shopee} data-tiktok={p.link_tiktok}>
+              <img src={p.gambar.src} width={p.gambar.lebar} height={p.gambar.tinggi} alt="" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+              <span><b>{p.nama}</b>{p.kegunaan && <small>{p.kegunaan}</small>}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="kosong" id="kosong" hidden>Belum ada produk yang cocok. Coba kata yang lebih pendek, atau pilih kategori Semua.</p>
+    </main>
+
+    <dialog id="rinci" aria-labelledby="rinci-nama">
+      <div class="rinci">
+        <img alt="" />
+        <div class="rinci-isi">
+          <button type="button" class="tutup">Tutup</button>
+          <h3 id="rinci-nama"></h3>
+          <div id="rinci-panduan"></div>
+          <div class="beli">
+          <p id="rinci-info"></p>
+          <a class="tombol utama" data-t="tokopedia" data-toko={toko.tokopedia} data-label="Tokopedia" target="_blank" rel="noopener"></a>
+          <a class="tombol" data-t="shopee" data-toko={toko.shopee} data-label="Shopee" target="_blank" rel="noopener"></a>
+          <a class="tombol" data-t="tiktok" data-toko={toko.tiktok} data-label="TikTok Shop" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="data-panduan" set:html={JSON.stringify(panduan).replaceAll('<', '\\u003c')} />
+
+    <script>
+      const $ = <T extends Element>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
+
+      // Cari dan saring
+      const cari = $<HTMLInputElement>('#cari');
+      const tab = [...document.querySelectorAll<HTMLButtonElement>('.saring button')];
+      const ubin = [...document.querySelectorAll<HTMLLIElement>('#ubin li')];
+      let aktif = '';
+      function saring() {
+        const kata = cari.value.toLowerCase().split(/\s+/).filter(Boolean);
+        let n = 0;
+        for (const u of ubin) {
+          const cocok = (!aktif || u.dataset.k === aktif) && kata.every((k) => u.dataset.cari!.includes(k));
+          u.hidden = !cocok;
+          if (cocok) n++;
+        }
+        $('#jumlah').textContent = `${n} produk`;
+        $<HTMLElement>('#kosong').hidden = n > 0;
+      }
+      function pilih(k: string) {
+        aktif = k;
+        for (const x of tab) {
+          x.setAttribute('aria-pressed', String(x.dataset.k === k));
+          if (x.dataset.k === k) x.parentElement!.scrollTo({ left: x.offsetLeft - x.parentElement!.offsetLeft - 16 });
+        }
+        saring();
+      }
+      cari.addEventListener('input', saring);
+      for (const t of tab) t.addEventListener('click', () => {
+        pilih(t.dataset.k!);
+        history.replaceState(null, '', aktif ? `?k=${encodeURIComponent(aktif)}` : location.pathname);
+      });
+      // Kategori dari halaman depan datang lewat ?k=
+      const awal = new URLSearchParams(location.search).get('k');
+      if (awal && tab.some((t) => t.dataset.k === awal)) pilih(awal);
+
+      // Rincian produk. Tanpa link produk, tombolnya membuka halaman toko.
+      const dialog = $<HTMLDialogElement>('#rinci');
+      const panduan = JSON.parse($('#data-panduan').textContent!);
+      function isiPanduan(d: Record<string, string | null>) {
+        const wadah = $('#rinci-panduan');
+        wadah.replaceChildren();
+        const tambah = (judul: string, teks: string | null, jenis: string) => {
+          if (!teks) return;
+          const h = document.createElement('h4');
+          h.textContent = judul;
+          const isi = document.createElement(jenis);
+          if (jenis === 'p') isi.textContent = teks;
+          else for (const baris of teks.split('\n').filter((b) => b.trim())) {
+            const li = document.createElement('li');
+            li.textContent = baris;
+            isi.append(li);
+          }
+          wadah.append(h, isi);
+        };
+        tambah('Kegunaan', d.kegunaan, 'p');
+        tambah('Manfaat', d.manfaat, 'ul');
+        tambah('Cara pakai', d.cara_pakai, 'ol');
+        tambah('Perhatikan', d.perhatian, 'p');
+        if (d.cara_pakai) {
+          const p = document.createElement('p');
+          p.className = 'label';
+          p.textContent = 'Ini panduan umum. Kalau berbeda dengan label kemasan, ikuti label kemasan.';
+          wadah.append(p);
+        }
+      }
+      $('#ubin').addEventListener('click', (e) => {
+        const b = (e.target as Element).closest('button');
+        if (!b) return;
+        const foto = $<HTMLImageElement>('img', dialog);
+        foto.src = $<HTMLImageElement>('img', b).src;
+        foto.alt = b.dataset.nama!;
+        $('#rinci-nama').textContent = b.dataset.nama!;
+        isiPanduan(panduan[Number(b.dataset.i)]);
+        let langsung = 0;
+        for (const a of dialog.querySelectorAll<HTMLAnchorElement>('a[data-t]')) {
+          const link = b.dataset[a.dataset.t!];
+          if (link) langsung++;
+          a.href = link || a.dataset.toko!;
+          a.textContent = `${link ? 'Beli di' : 'Buka toko di'} ${a.dataset.label}`;
+        }
+        $('#rinci-info').textContent = langsung
+          ? 'Harga, ukuran, dan stok terbaru ada di halaman tokonya.'
+          : 'Cari nama produk ini di toko untuk melihat harga, ukuran, dan stok terbaru.';
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        $('.rinci-isi', dialog).scrollTop = 0;
+      });
+      $('.tutup', dialog).addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    </script>
+</Halaman>

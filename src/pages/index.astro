@@ -1,44 +1,22 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
-import '../styles/global.css';
+import Halaman from '../layouts/Halaman.astro';
+import Bar from '../layouts/Bar.astro';
 import produk from '../data/katalog.json';
-import { kegunaan, manfaat, caraPakai } from '../data-halaman.mjs';
-import config from '../../toko.config.mjs';
+import { kegunaan, manfaat, caraPakai, offline } from '../data-halaman.mjs';
+import { linkWa } from '../wa.mjs';
 
-const urutan = ['Bubuk poles', 'Wax & coating', 'Pad & amplas', 'Resin & katalis', 'Pisau & gerinda', 'Pembersih', 'Alat & lainnya'];
-const ada = [...new Set(produk.map((p) => p.kategori))];
-const kategori = [...urutan.filter((k) => ada.includes(k)), ...ada.filter((k) => !urutan.includes(k))];
-const { toko, whatsapp } = config;
-const linkWa = `https://wa.me/${whatsapp.nomor}?text=${encodeURIComponent(whatsapp.pesan)}`;
 const jumlah = (k) => produk.filter((p) => p.kategori === k).length;
-const panduan = produk.map((p) => ({ kegunaan: p.kegunaan, manfaat: p.manfaat, cara_pakai: p.cara_pakai, perhatian: p.perhatian }));
-const deskripsi = 'Bubuk poles, wax, coating, diamond pad, resin, dan pisau potong untuk marmer dan granit. Beli lewat Tokopedia, Shopee, atau TikTok Shop.';
+const keKatalog = (k) => `/katalog/?k=${encodeURIComponent(k)}`;
+const deskripsi = 'Bubuk poles, wax, coating, diamond pad, resin, dan pisau potong untuk marmer dan granit. Beli lewat Tokopedia, Shopee, TikTok Shop, atau langsung lewat WhatsApp.';
 ---
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cakrawala Asa: bahan poles marmer, granit, dan resin</title>
-    <meta name="description" content={deskripsi} />
-    <meta property="og:title" content="Cakrawala Asa" />
-    <meta property="og:description" content={deskripsi} />
-    <meta name="theme-color" content="#0e3a30" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  </head>
-  <body>
+<Halaman judul="Cakrawala Asa: bahan poles marmer, granit, dan resin" deskripsi={deskripsi}>
     <header class="hero" id="batu">
       <canvas aria-hidden="true"></canvas>
-      <div class="bar">
-        <div class="merek"><img src="/favicon.svg" alt="" />{config.nama}</div>
-        <nav aria-label="Halaman">
-          <a href="#kegunaan">Kegunaan</a><a href="#manfaat">Manfaat</a><a href="#cara">Cara pakai</a><a href="#katalog">Katalog</a>
-        </nav>
-      </div>
+      <Bar />
       <div class="hero-isi">
         <h1>Batu kusam bisa kilap lagi</h1>
         <p>Bubuk poles, coating, resin, sampai pisau potong untuk marmer dan granit. Lengkap dengan kegunaan dan cara pakainya.</p>
-        <div class="aksi"><a class="tombol utama" href="#katalog">Lihat {produk.length} produk</a><a class="tombol terang" href="#cara">Pelajari cara pakai</a></div>
+        <div class="aksi"><a class="tombol utama" href="/katalog/">Lihat {produk.length} produk</a><a class="tombol terang" href="#cara">Pelajari cara pakai</a></div>
       </div>
       <p class="ajakan" hidden>Gosok batunya, lihat kilapnya</p>
     </header>
@@ -48,7 +26,7 @@ const deskripsi = 'Bubuk poles, wax, coating, diamond pad, resin, dan pisau poto
       <p class="pembuka">Pilih sesuai pekerjaannya. Setiap pilihan membuka produk yang cocok di katalog.</p>
       <div class="panel">
         {kegunaan.map((k) => (
-          <a href="#katalog" data-pilih={k.kategori} style={`--latar:url(${k.latar})`}>
+          <a href={keKatalog(k.kategori)} style={`--latar:url(${k.latar})`}>
             <h3>{k.kategori}</h3><p>{k.teks}</p><span>Lihat {jumlah(k.kategori)} produk</span>
           </a>
         ))}
@@ -73,101 +51,26 @@ const deskripsi = 'Bubuk poles, wax, coating, diamond pad, resin, dan pisau poto
             <h3>{c.judul}</h3>
             <ol>{c.langkah.map((l) => <li>{l}</li>)}</ol>
             <p class="awas">{c.perhatian}</p>
-            <a class="tombol utama" href="#katalog" data-pilih={c.kategori}>Lihat bahannya</a>
+            <a class="tombol utama" href={keKatalog(c.kategori)}>Lihat bahannya</a>
           </div>
         </article>
       ))}
     </section>
 
-    <main class="katalog" id="katalog">
-      <div class="katalog-atas">
-        <h2>Katalog</h2>
-        <div class="cari"><label for="cari">Cari produk</label><input id="cari" type="search" placeholder="Contoh: resin bening" autocomplete="off" /></div>
-      </div>
-      <div class="saring" role="group" aria-label="Kategori">
-        <button type="button" data-k="" aria-pressed="true">Semua</button>
-        {kategori.map((k) => <button type="button" data-k={k} aria-pressed="false">{k}</button>)}
-      </div>
-      <p class="jumlah" id="jumlah" role="status">{produk.length} produk</p>
-      <ul class="ubin" id="ubin">
-        {produk.map((p, i) => (
-          <li style={`--r:${(p.gambar.lebar / p.gambar.tinggi).toFixed(3)}`} data-k={p.kategori} data-cari={`${p.nama} ${p.kategori} ${p.kegunaan ?? ''}`.toLowerCase()}>
-            <button type="button" aria-haspopup="dialog" data-i={i} data-nama={p.nama} data-tokopedia={p.link_tokopedia} data-shopee={p.link_shopee} data-tiktok={p.link_tiktok}>
-              <img src={p.gambar.src} width={p.gambar.lebar} height={p.gambar.tinggi} alt="" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
-              <span><b>{p.nama}</b>{p.kegunaan && <small>{p.kegunaan}</small>}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <p class="kosong" id="kosong" hidden>Belum ada produk yang cocok. Coba kata yang lebih pendek, atau pilih kategori Semua.</p>
-    </main>
-
-    <footer>
-      <div><h2>Sudah tahu yang dibutuhkan?</h2><p>Buka tokonya untuk cek harga dan stok terbaru.</p></div>
-      <nav aria-label="Toko">
-        <a class="tombol" href={toko.tokopedia} target="_blank" rel="noopener">Tokopedia</a>
-        <a class="tombol" href={toko.shopee} target="_blank" rel="noopener">Shopee</a>
-        <a class="tombol" href={toko.tiktok} target="_blank" rel="noopener">TikTok Shop</a>
-      </nav>
-    </footer>
-
-    <a class="wa" href={linkWa} target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.500 19z" /><path d="M8.500 10.500h7M8.500 13.800h4.500" /></svg>
-      <span><b>Beli offline / grosir</b>Chat WhatsApp</span>
-    </a>
-
-    <dialog id="rinci" aria-labelledby="rinci-nama">
-      <div class="rinci">
-        <img alt="" />
-        <div class="rinci-isi">
-          <button type="button" class="tutup">Tutup</button>
-          <h3 id="rinci-nama"></h3>
-          <div id="rinci-panduan"></div>
-          <div class="beli">
-          <p id="rinci-info"></p>
-          <a class="tombol utama" data-t="tokopedia" data-toko={toko.tokopedia} data-label="Tokopedia" target="_blank" rel="noopener"></a>
-          <a class="tombol" data-t="shopee" data-toko={toko.shopee} data-label="Shopee" target="_blank" rel="noopener"></a>
-          <a class="tombol" data-t="tiktok" data-toko={toko.tiktok} data-label="TikTok Shop" target="_blank" rel="noopener"></a>
-          </div>
+    <section class="offline" id="offline">
+      <div>
+        <h2>{offline.judul}</h2>
+        <p>{offline.teks}</p>
+        <div class="aksi">
+          <a class="tombol gelap" href={linkWa} target="_blank" rel="noopener">Tawar lewat WhatsApp</a>
+          <a class="tombol" href="/katalog/">Lihat katalog</a>
         </div>
       </div>
-    </dialog>
-
-    <script type="application/json" id="data-panduan" set:html={JSON.stringify(panduan).replaceAll('<', '\\u003c')} />
+      <ol>{offline.langkah.map((l) => <li>{l}</li>)}</ol>
+    </section>
 
     <script>
       const $ = <T extends Element>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
-
-      // Cari dan saring
-      const cari = $<HTMLInputElement>('#cari');
-      const tab = [...document.querySelectorAll<HTMLButtonElement>('.saring button')];
-      const ubin = [...document.querySelectorAll<HTMLLIElement>('#ubin li')];
-      let aktif = '';
-      function saring() {
-        const kata = cari.value.toLowerCase().split(/\s+/).filter(Boolean);
-        let n = 0;
-        for (const u of ubin) {
-          const cocok = (!aktif || u.dataset.k === aktif) && kata.every((k) => u.dataset.cari!.includes(k));
-          u.hidden = !cocok;
-          if (cocok) n++;
-        }
-        $('#jumlah').textContent = `${n} produk`;
-        $<HTMLElement>('#kosong').hidden = n > 0;
-      }
-      function pilih(k: string) {
-        aktif = k;
-        for (const x of tab) {
-          x.setAttribute('aria-pressed', String(x.dataset.k === k));
-          if (x.dataset.k === k) x.parentElement!.scrollTo({ left: x.offsetLeft - x.parentElement!.offsetLeft - 16 });
-        }
-        saring();
-      }
-      cari.addEventListener('input', saring);
-      for (const t of tab) t.addEventListener('click', () => pilih(t.dataset.k!));
-      for (const a of document.querySelectorAll<HTMLElement>('[data-pilih]')) a.addEventListener('click', () => {
-        cari.value = '';
-        pilih(a.dataset.pilih!);
-      });
 
       // Cara pakai per pekerjaan
       const tombolCara = [...document.querySelectorAll<HTMLButtonElement>('[data-cara]')];
@@ -175,61 +78,6 @@ const deskripsi = 'Bubuk poles, wax, coating, diamond pad, resin, dan pisau poto
         for (const x of tombolCara) x.setAttribute('aria-pressed', String(x === t));
         for (const p of document.querySelectorAll<HTMLElement>('[data-panel]')) p.hidden = p.dataset.panel !== t.dataset.cara;
       });
-
-      // Rincian produk. Tanpa link produk, tombolnya membuka halaman toko.
-      const dialog = $<HTMLDialogElement>('#rinci');
-      const panduan = JSON.parse($('#data-panduan').textContent!);
-      function isiPanduan(d: Record<string, string | null>) {
-        const wadah = $('#rinci-panduan');
-        wadah.replaceChildren();
-        const tambah = (judul: string, teks: string | null, jenis: string) => {
-          if (!teks) return;
-          const h = document.createElement('h4');
-          h.textContent = judul;
-          const isi = document.createElement(jenis);
-          if (jenis === 'p') isi.textContent = teks;
-          else for (const baris of teks.split('\n').filter((b) => b.trim())) {
-            const li = document.createElement('li');
-            li.textContent = baris;
-            isi.append(li);
-          }
-          wadah.append(h, isi);
-        };
-        tambah('Kegunaan', d.kegunaan, 'p');
-        tambah('Manfaat', d.manfaat, 'ul');
-        tambah('Cara pakai', d.cara_pakai, 'ol');
-        tambah('Perhatikan', d.perhatian, 'p');
-        if (d.cara_pakai) {
-          const p = document.createElement('p');
-          p.className = 'label';
-          p.textContent = 'Ini panduan umum. Kalau berbeda dengan label kemasan, ikuti label kemasan.';
-          wadah.append(p);
-        }
-      }
-      $('#ubin').addEventListener('click', (e) => {
-        const b = (e.target as Element).closest('button');
-        if (!b) return;
-        const foto = $<HTMLImageElement>('img', dialog);
-        foto.src = $<HTMLImageElement>('img', b).src;
-        foto.alt = b.dataset.nama!;
-        $('#rinci-nama').textContent = b.dataset.nama!;
-        isiPanduan(panduan[Number(b.dataset.i)]);
-        let langsung = 0;
-        for (const a of dialog.querySelectorAll<HTMLAnchorElement>('a[data-t]')) {
-          const link = b.dataset[a.dataset.t!];
-          if (link) langsung++;
-          a.href = link || a.dataset.toko!;
-          a.textContent = `${link ? 'Beli di' : 'Buka toko di'} ${a.dataset.label}`;
-        }
-        $('#rinci-info').textContent = langsung
-          ? 'Harga, ukuran, dan stok terbaru ada di halaman tokonya.'
-          : 'Cari nama produk ini di toko untuk melihat harga, ukuran, dan stok terbaru.';
-        dialog.showModal();
-        dialog.scrollTop = 0;
-        $('.rinci-isi', dialog).scrollTop = 0;
-      });
-      $('.tutup', dialog).addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
       // Batu: lapisan kusam dihapus di bekas gosokan, kilapnya kelihatan di bawah.
       const batu = $<HTMLElement>('#batu');
@@ -286,5 +134,4 @@ const deskripsi = 'Bubuk poles, wax, coating, diamond pad, resin, dan pisau poto
       });
       batu.addEventListener('pointerleave', () => { lalu = null; });
     </script>
-  </body>
-</html>
+</Halaman>

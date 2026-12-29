@@ -1,0 +1,39 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import config from '../../toko.config.mjs';
+import { linkWa } from '../wa.mjs';
+const { judul, deskripsi } = Astro.props;
+const { toko } = config;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judul}</title>
+    <meta name="description" content={deskripsi} />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={deskripsi} />
+    <meta name="theme-color" content="#0e3a30" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+
+    <footer>
+      <div><h2>Sudah tahu yang dibutuhkan?</h2><p>Buka tokonya untuk cek harga dan stok terbaru.</p></div>
+      <nav aria-label="Toko">
+        <a class="tombol" href={toko.tokopedia} target="_blank" rel="noopener">Tokopedia</a>
+        <a class="tombol" href={toko.shopee} target="_blank" rel="noopener">Shopee</a>
+        <a class="tombol" href={toko.tiktok} target="_blank" rel="noopener">TikTok Shop</a>
+      </nav>
+    </footer>
+
+    <a class="wa" href={linkWa} target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.500 19z" /><path d="M8.500 10.500h7M8.500 13.800h4.500" /></svg>
+      <span><b>Beli offline, bisa nego</b>Chat WhatsApp</span>
+    </a>
+
+  </body>
+</html>

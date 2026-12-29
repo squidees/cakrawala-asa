@@ -39,6 +39,8 @@ Jangan pernah menaruh secret key atau service_role key di folder ini.
 - Foto diganti dengan nama file yang sama? Di laptop jalankan `npm run foto:ulang`.
 - Supabase gratis dijeda setelah seminggu tidak aktif. Web tetap hidup, tapi aktifkan lagi project-nya sebelum deploy ulang.
 
-Teks bagian Kegunaan, Manfaat, dan Cara pakai di halaman depan ada di `src/data-halaman.mjs`. Gambar latarnya di `public/latar` dan `public/batu-*.webp`.
+Halaman depan ada di `src/pages/index.astro`, katalog di `src/pages/katalog.astro`. Nomor dan pesan WhatsApp ada di `toko.config.mjs`.
+
+Teks bagian Kegunaan, Manfaat, Cara pakai, dan Beli offline di halaman depan ada di `src/data-halaman.mjs`. Gambar latarnya di `public/latar` dan `public/batu-*.webp`.
 
 Link toko dan lokasi foto diatur di `toko.config.mjs`.
