@@ -6,6 +6,11 @@ export default {
     shopee: 'https://s.shopee.co.id/2qWruWagPl',
     tiktok: 'https://vt.tiktok.com/ZSt1775TJ/?page=Mall',
   },
+  // Bubble WhatsApp untuk pesanan offline dan grosir. Nomor diawali 62, tanpa 0 dan tanpa +.
+  whatsapp: {
+    nomor: '6285777051031',
+    pesan: 'Halo Cakrawala Asa, saya mau tanya pesanan offline / grosir.\nProduk: \nJumlah: ',
+  },
   // Kunci publishable memang boleh publik: cuma bisa membaca produk yang aktif.
   // Jangan pernah menaruh secret key atau service_role di sini.
   supabase: {

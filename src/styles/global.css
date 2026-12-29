@@ -30,7 +30,7 @@ section, main { scroll-margin-top: 0; }
 h1 { font-size: clamp(2.7rem, 6.6vw, 6rem); line-height: .96; font-weight: 780; font-stretch: 124%; letter-spacing: -.035em; }
 .hero-isi p { margin: 1.5rem 0 2rem; max-width: 44ch; font-size: 1.2rem; }
 .aksi { display: flex; flex-wrap: wrap; gap: .7rem; }
-.ajakan { position: absolute; right: var(--tepi); bottom: 1.5rem; padding: .35rem .7rem; background: #fff; color: var(--tinta); font-weight: 600; pointer-events: none; }
+.ajakan { position: absolute; left: var(--tepi); bottom: 1.5rem; padding: .35rem .7rem; background: #fff; color: var(--tinta); font-weight: 600; pointer-events: none; }
 .hero :focus-visible, .cara :focus-visible, .panel :focus-visible { outline-color: var(--bubuk); }
 
 /* Kegunaan */
@@ -126,13 +126,20 @@ footer .tombol { border-color: #7fa79a; color: var(--putih); }
 footer .tombol:hover { background: var(--putih); color: var(--marmer); }
 footer :focus-visible { outline-color: var(--bubuk); }
 
+/* Bubble WhatsApp. Footer diberi ruang bawah supaya tombolnya tidak tertutup. */
+.wa { position: fixed; z-index: 5; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .65rem; min-height: 56px; padding: .5rem 1.2rem .5rem .95rem; border-radius: 28px; background: #25d366; color: #06261a; text-decoration: none; box-shadow: 0 4px 18px rgb(4 24 20 / .35); }
+.wa:hover { background: #3fe07c; }
+.wa:focus-visible { outline-color: var(--putih); box-shadow: 0 0 0 7px var(--marmer); }
+.wa span { font-size: .85rem; line-height: 1.25; }
+.wa b { display: block; font-size: .98rem; font-weight: 700; }
+footer { padding-bottom: calc(clamp(3rem, 7vw, 6rem) + 4rem); }
+
 @media (max-width: 800px) {
   .hero { min-height: min(100svh, 760px); background-size: auto 170%; background-position: 76% 0; }
   .hero::after { background: linear-gradient(180deg, rgb(4 24 20 / .72) 45%, transparent 72%); }
   .bar nav { gap: 1.1rem; font-size: .97rem; }
   .hero-isi { margin-block: 0 auto; padding-block: 1.6rem 15rem; }
   .hero-isi p { font-size: 1.08rem; }
-  .ajakan { right: auto; left: var(--tepi); }
   .panel { grid-template-columns: 1fr; }
   .panel a, .panel a:nth-child(n) { grid-column: auto; min-height: 270px; }
   .manfaat, .manfaat dl { grid-template-columns: 1fr; }

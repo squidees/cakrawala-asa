@@ -8,7 +8,8 @@ import config from '../../toko.config.mjs';
 const urutan = ['Bubuk poles', 'Wax & coating', 'Pad & amplas', 'Resin & katalis', 'Pisau & gerinda', 'Pembersih', 'Alat & lainnya'];
 const ada = [...new Set(produk.map((p) => p.kategori))];
 const kategori = [...urutan.filter((k) => ada.includes(k)), ...ada.filter((k) => !urutan.includes(k))];
-const { toko } = config;
+const { toko, whatsapp } = config;
+const linkWa = `https://wa.me/${whatsapp.nomor}?text=${encodeURIComponent(whatsapp.pesan)}`;
 const jumlah = (k) => produk.filter((p) => p.kategori === k).length;
 const panduan = produk.map((p) => ({ kegunaan: p.kegunaan, manfaat: p.manfaat, cara_pakai: p.cara_pakai, perhatian: p.perhatian }));
 const deskripsi = 'Bubuk poles, wax, coating, diamond pad, resin, dan pisau potong untuk marmer dan granit. Beli lewat Tokopedia, Shopee, atau TikTok Shop.';
@@ -109,6 +110,11 @@ const deskripsi = 'Bubuk poles, wax, coating, diamond pad, resin, dan pisau poto
         <a class="tombol" href={toko.tiktok} target="_blank" rel="noopener">TikTok Shop</a>
       </nav>
     </footer>
+
+    <a class="wa" href={linkWa} target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.500 19z" /><path d="M8.500 10.500h7M8.500 13.800h4.500" /></svg>
+      <span><b>Beli offline / grosir</b>Chat WhatsApp</span>
+    </a>
 
     <dialog id="rinci" aria-labelledby="rinci-nama">
       <div class="rinci">
